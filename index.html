@@ -1,27 +1,35 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Revision">
-<meta name="robots" content="noindex"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json"><title>Revision</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HDE-Rev.">
+<meta name="robots" content="noindex"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#12294a"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>HDE-Revisionen</title>
 <style>
-:root{color-scheme:light dark;--bg:#eef0f2;--card:#fff;--fg:#14181c;--mut:#5d6771;--line:#d9dde1;--acc:#b8430a;--on:#fff;--ok:#1c7a45;--warn:#8a5a00;--bad:#c02626;--fill:#e3e7ea;--chart:#2a78d6}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1113;--card:#1a1f23;--fg:#eef1f3;--mut:#9aa5ae;--line:#2d343a;--acc:#ff8a4a;--on:#1a0b02;--ok:#5cc98a;--warn:#f0b849;--bad:#ff7b72;--fill:#2a3137;--chart:#3987e5}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0e1113;--card:#1a1f23;--fg:#eef1f3;--mut:#9aa5ae;--line:#2d343a;--acc:#ff8a4a;--on:#1a0b02;--ok:#5cc98a;--warn:#f0b849;--bad:#ff7b72;--fill:#2a3137;--chart:#3987e5}:root[data-theme=light]{color-scheme:light}
+:root{color-scheme:light dark;--bg:#e9eef4;--head:#12294a;--sh:0 1px 2px #12294a1f,0 6px 18px #12294a14;--tile:#dfe8f3;--tfg:#1c4a80;--card:#fff;--fg:#14181c;--mut:#5d6771;--line:#d9dde1;--acc:#b8430a;--on:#fff;--ok:#1c7a45;--warn:#8a5a00;--bad:#c02626;--fill:#e3e7ea;--chart:#2a78d6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a111b;--head:#0d1b30;--sh:none;--tile:#22364f;--tfg:#a9cdf5;--card:#152030;--fg:#eef1f3;--mut:#9aa5ae;--line:#263449;--acc:#ff8a4a;--on:#1a0b02;--ok:#5cc98a;--warn:#f0b849;--bad:#ff7b72;--fill:#233247;--chart:#3987e5}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a111b;--head:#0d1b30;--sh:none;--tile:#22364f;--tfg:#a9cdf5;--card:#152030;--fg:#eef1f3;--mut:#9aa5ae;--line:#263449;--acc:#ff8a4a;--on:#1a0b02;--ok:#5cc98a;--warn:#f0b849;--bad:#ff7b72;--fill:#233247;--chart:#3987e5}:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;font:17px/1.4 -apple-system,system-ui,sans-serif;background:var(--bg);color:var(--fg)}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-header{position:sticky;top:0;z-index:2;background:var(--bg);padding:calc(env(safe-area-inset-top) + 8px) 16px 8px;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:2;background:var(--head);color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 16px 10px}
 .bar{max-width:680px;margin:auto;display:flex;align-items:center;gap:8px;min-height:44px}
 .bar h1{font-size:21px;line-height:1.2;margin:0;flex:1;min-width:0;overflow-wrap:anywhere}
-.back{border:0;background:var(--fill);border-radius:12px;width:44px;height:44px;font-size:26px;line-height:1;flex:none}
-#sea{border:0;background:var(--acc);color:var(--on);font-weight:700;border-radius:12px;height:44px;padding:0 10px;flex:none}
+.bar.top h1{font-size:28px;font-weight:800;letter-spacing:-.3px}.back{color:#fff;border:0;background:#ffffff26;border-radius:12px;width:44px;height:44px;font-size:26px;line-height:1;flex:none}
+#sea{border:0;background:#ff9a3d;color:#1a0b02;font-weight:700;border-radius:12px;height:44px;padding:0 10px;flex:none}
 main{max-width:680px;margin:auto;padding:16px 16px calc(env(safe-area-inset-bottom) + 40px)}
-h2{font-size:16px;margin:24px 2px 8px}h2:first-child{margin-top:0}
-.card{background:var(--card);border-radius:14px;overflow:hidden;margin-bottom:12px}
+h2{font-size:17px;margin:24px 2px 8px}h2:first-child{margin-top:0}
+.card{background:var(--card);border-radius:18px;overflow:hidden;margin-bottom:14px;box-shadow:var(--sh)}
+.hero{position:relative;border-radius:20px;overflow:hidden;margin-bottom:16px;box-shadow:var(--sh);background:linear-gradient(135deg,#0f2747,#2f6aa8);color:#fff}
+.hero .ph{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:45% 0}.hero .cap{position:absolute;inset:auto 0 0;padding:40px 18px 16px;background:linear-gradient(transparent,#071529e6)}
+.hero strong{display:block;font-size:22px;line-height:1.2}.hero span{font-size:16px}
+.hero.ar{display:flex;align-items:center;gap:10px;min-height:150px;padding:14px 14px 14px 18px}.hero.ar>div{flex:1;min-width:0}.hero.ar img{height:122px;max-width:52%;object-fit:contain;flex:none;filter:drop-shadow(0 8px 10px #0006)}
+.cap>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pr.w{background:#ffffff40}.pr.w i{background:#ffb35c}
+.ic{width:40px;height:40px;border-radius:12px;background:var(--tile);color:var(--tfg);display:grid;place-items:center;flex:none;font-weight:800;font-size:18px}.ic svg{width:22px;height:22px}
+.th2{width:92px;height:72px;border-radius:14px;background:linear-gradient(135deg,#0f2747,#2f6aa8);display:grid;place-items:center;flex:none;color:#fff}.th2 img{width:80px;height:60px;object-fit:contain}.th2 svg{width:34px;height:34px}
 .pad{padding:14px 16px}.mut{color:var(--mut);font-size:15px}p{margin:0 0 10px}p:last-child{margin:0}
 .nav{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:12px 16px;border:0;border-top:1px solid var(--line);background:none;text-align:left}
-.nav:first-child{border-top:0}.nav span{flex:1;min-width:0}.nav small{display:block;color:var(--mut);font-size:15px}.nav::after{content:"›";color:var(--mut);font-size:24px}
-.big{min-height:92px;border-radius:14px;background:var(--card);border:0;margin-bottom:12px}.big b{font-size:24px}
+.nav:first-child{border-top:0}.nav>span{flex:1;min-width:0}.nav small{display:block;color:var(--mut);font-size:15px}.nav::after{content:"›";color:var(--mut);font-size:24px}
+.big{min-height:100px;border-radius:18px;background:var(--card);border:0;margin-bottom:14px;box-shadow:var(--sh)}.big b{font-size:24px}
 .pr{display:block;height:6px;border-radius:3px;background:var(--fill);margin-top:8px;overflow:hidden}.pr i{display:block;height:100%;background:var(--ok)}
 .it{display:flex;align-items:stretch;border-top:1px solid var(--line)}.it:first-child{border-top:0}
 .ck{flex:1;display:flex;gap:14px;align-items:center;padding:12px 4px 12px 16px;min-height:56px;min-width:0;cursor:pointer}
@@ -36,7 +44,7 @@ h2{font-size:16px;margin:24px 2px 8px}h2:first-child{margin-top:0}
 .gap{margin-top:36px}.rw small.ok{color:var(--ok)}
 .rw small.warn{color:var(--warn)}
 .nm{font-size:21px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-.btn{display:block;width:100%;min-height:50px;border:0;border-radius:12px;background:var(--fill);padding:10px 16px;margin-bottom:10px;font-weight:600;text-align:center;cursor:pointer}.btn.main{background:var(--acc);color:var(--on)}.btn.bad{color:var(--bad)}
+.btn{display:block;width:100%;min-height:50px;border:0;border-radius:14px;background:var(--fill);padding:10px 16px;margin-bottom:10px;font-weight:600;text-align:center;cursor:pointer}.btn.main{box-shadow:var(--sh);background:var(--acc);color:var(--on)}.btn.bad{color:var(--bad)}
 .seg{display:flex;gap:6px;margin-bottom:14px}.seg button{flex:1;min-height:46px;border:0;border-radius:12px;background:var(--fill);font-weight:600;padding:4px}.seg .on{background:var(--acc);color:var(--on)}
 .th button{display:flex;align-items:center;justify-content:center;gap:7px}.th svg{width:20px;height:20px;flex:none}.ver{text-align:center;margin-top:20px}.wn{color:var(--bad);font-weight:700}
 .v{display:grid;grid-template-columns:22px 58px 1fr 62px;gap:2px 10px;align-items:center;width:100%;padding:10px 16px;border:0;border-top:1px solid var(--line);background:none;text-align:left;font-variant-numeric:tabular-nums}.v:first-child{border-top:0}
@@ -55,13 +63,13 @@ dialog label.cb{display:flex;gap:12px;align-items:center;font-size:17px;color:va
 'use strict';
 // In dieser Datei stehen absichtlich keine Anlagendaten. Sie kommen über "Daten laden" aus der privaten JSON-Datei
 // und liegen danach nur im Speicher dieses Geräts.
-const VERSION=5,KEY='hde-revision',TKEY='hde-theme',$=s=>document.querySelector(s),AREA={UFR:'UFR',BDM:'BDM',RUND:'Rundherum'};
+const VERSION=7,KEY='hde-revision',TKEY='hde-theme',$=s=>document.querySelector(s),AREA={UFR:'UFR',BDM:'BDM',RUND:'Allgemeines'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
 const de=(n,d=2)=>n==null?'':Number(n).toLocaleString('de-AT',{minimumFractionDigits:d,maximumFractionDigits:d});
 const num=s=>{s=String(s??'').trim().replace(/\s/g,'').replace(',','.');return s===''?null:Number(s)};
 const uid=()=>'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const sname=s=>(s.startsWith('SO')?'Sommer 20':'Winter 20')+s.slice(2),pname=p=>+p?'HDP'+p:'Allgemein';
-const EMPTY=()=>({app:KEY,v:1,seasons:[],cur:'',orders:{},swaps:[],tasks:[],parts:[],torque:[],valves:{},limits:{S:null,D:null,n:7},hours:{},manual:[],std:{},notes:{},bill:[]});
+const EMPTY=()=>({app:KEY,v:1,seasons:[],cur:'',orders:{},swaps:[],tasks:[],parts:[],torque:[],valves:{},limits:{S:null,D:null,n:7},hours:{},manual:[],std:{},notes:{},bill:[],tpl:[],pics:{}});
 const theme=()=>{try{return localStorage.getItem(TKEY)||'system'}catch{return'system'}},setTheme=t=>{if(t=='system')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t};setTheme(theme());
 let D=null;try{D=JSON.parse(localStorage.getItem(KEY));if(D)D={...EMPTY(),...D}}catch{}
 let toastT;const TE=$('#toast');$('#dlg').addEventListener('close',()=>document.body.append(TE)); // Meldung liegt sonst hinter dem Dialog
@@ -94,7 +102,7 @@ function merge(n){let add=0;const diff=[],ids=new Set(['tasks','parts','torque',
  for(const [k,l] of [['orders','Auftragsnummer'],['notes','Notizen']])for(const[s,v]of Object.entries(n[k]||{}))if(!empty(v)){if(empty(D[k][s])){D[k][s]=v;add++}else if(D[k][s]!=v)diff.push(l+' '+s+(k=='orders'?`: App ${D[k][s]}, Datei ${v}`:''))}
  for(const[s,as]of Object.entries(n.hours||{}))for(const[a,ps]of Object.entries(as))for(const[p,x]of Object.entries(ps)){const q=(D.hours[s]??={})[a]??={},o=q[p];if(!o||(o.h==null&&o.d==null&&!o.n)){q[p]={...x};add++}else if(o.h!=x.h&&x.h!=null)diff.push(`Betriebsstunden ${s} ${a} HDP${p}: App ${o.h==null?'leer':de(o.h,0)}, Datei ${de(x.h,0)}`)}
  for(const[s,ps]of Object.entries(n.valves||{}))for(const[p,ks]of Object.entries(ps))for(const k of['S','D'])(ks[k]||[]).forEach((x,i)=>{if(!has(x))return;const q=((D.valves[s]??={})[p]??={S:[],D:[]})[k],o=q[i];if(!has(o)){for(let z=0;z<i;z++)q[z]??={v:null,x:false,n:''};q[i]={...x};add++}else if(o.v!=x.v||!!o.x!=!!x.x){const f=y=>(y.v!=null?de(y.v):'ohne Wert')+(y.x?' erneuert':'');diff.push(`${k=='S'?'Saugventil':'Druckventil'} ${i+1} HDP${p} ${s}: App ${f(o)}, Datei ${f(x)}`)}});
- if(n.manual?.length)D.manual=n.manual;if(n.limits?.S!=null)D.limits=n.limits;if(Object.keys(n.std||{}).length)D.std=n.std;return{add,diff}}
+ if(n.manual?.length)D.manual=n.manual;for(const[k,v]of Object.entries(n.pics||{}))if(D.pics[k]!=v){D.pics[k]=v;add++}if(n.limits?.S!=null)D.limits=n.limits;if(Object.keys(n.std||{}).length)D.std=n.std;if(!D.tpl.length&&n.tpl?.length){D.tpl=n.tpl;add+=n.tpl.length}return{add,diff}}
 
 /* Auswertung */
 const has=v=>v&&(v.v!=null||v.x||v.n);
@@ -106,23 +114,28 @@ function judge(s,p,k,i){const a=cell(s,p,k,i),m=D.limits[k];if(!a||a.v==null||!m
 const tasks=(a,p)=>D.tasks.filter(t=>t.s==D.cur&&t.a==a&&(p==null||t.p==p));
 const cnt=l=>l.length?`${l.filter(t=>t.d).length} von ${l.length} erledigt`:'keine Arbeiten eingetragen';
 const prog=l=>l.length?`<i class="pr"><i style="width:${100*l.filter(t=>t.d).length/l.length}%"></i></i>`:'';
-const nav=(h,t,s='',x='')=>`<button class="nav" data-go="${h}"><span>${esc(t)}${s?`<small>${esc(s)}</small>`:''}${x}</span></button>`;
+const SVG=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC={tausch:'<path d="M4 8h14l-4-4M20 16H6l4 4"/>',arbeiten:'<path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M12 6.5h8M12 12.5h8M12 18.5h8"/>',drehmomente:'<path d="M14.5 6.5a4 4 0 0 1 5-3.8L17 5.2l.6 2.2 2.2.6 2.4-2.5a4 4 0 0 1-5.4 4.8L8.5 18.6a2.1 2.1 0 0 1-3-3l8.3-8.3z" transform="translate(-1 1)"/>',ventile:'<path d="M4 17a8.5 8.5 0 1 1 16 0M12 15l4-5M12 15h.01"/>',anleitung:'<path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.500v-14c-3-.5-6 0-8 1.500zM12 6v14"/>',teile:'<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.5 8-4.500M12 12v9"/>',stunden:'<path d="M5 20V11M12 20V4M19 20v-6M3 20h18"/>',dok:'<path d="M12 3c4 5 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 2-6 6-11z"/>',verrechnen:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9.5 8h5M9.5 12h5"/>',auftrag:'<path d="M9 4L7 20M17 4l-2 16M4 9h16M3.5 15h16"/>',daten:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',RUND:'<path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6"/>'};
+const icon=h=>{const[,b,c]=h.split('/'),k=b||h;return k=='arbeiten'&&+c?`<i class="ic" style="font-style:normal">${+c}</i>`:IC[k]?`<i class="ic">${SVG(IC[k])}</i>`:''};
+const nav=(h,t,s='',x='')=>`<button class="nav" data-go="${h}">${icon(h)}<span>${esc(t)}${s?`<small>${esc(s)}</small>`:''}${x}</span></button>`;
+const pic=(k,c,alt='')=>/^data:image\/(png|jpeg|webp);base64,[\w+/=]+$/.test(D.pics[k]||'')?`<img class="${c}" src="${D.pics[k]}" alt="${alt}">`:'';
+const hero=a=>{const l=tasks(a);return`<div class="hero ar"><div><strong>${esc(sname(D.cur))}</strong><span>${cnt(l)}</span>${prog(l).replace('"pr"','"pr w"')}</div>${pic(a,'')}</div>`};
 
 /* Seiten */
-function home(){const c=D.cur;return ['','Revision',Object.keys(AREA).map(a=>{const l=tasks(a);return`<button class="nav big" data-go="${a}"><span><b>${AREA[a]}</b><small>${cnt(l)}</small>${prog(l)}</span></button>`}).join('')+
+function home(){const c=D.cur;const all=D.tasks.filter(t=>t.s==c),ph=pic('home','ph');return ['','HDE-Revisionen',(c?ph?`<div class="hero">${ph}<div class="cap"><div><strong>${esc(sname(c))}</strong><span>${cnt(all)}</span></div>${prog(all).replace('"pr"','"pr w"')}</div></div>`:'':'')+Object.keys(AREA).map(a=>{const l=tasks(a);return`<button class="nav big" data-go="${a}"><i class="th2">${pic(a,'')||(IC[a]?SVG(IC[a]):SVG(IC.dok))}</i><span><b>${AREA[a]}</b><small>${cnt(l)}</small>${prog(l)}</span></button>`}).join('')+
  `<div class="card">${nav('verrechnen','Zu verrechnende Teile',billText())}</div><div class="card">${nav('auftrag','Auftragsnummern',D.orders[c]?'':'für '+c+' noch keine eingetragen')}${nav('daten','Daten & Einstellungen','Laden, sichern, neue Revision, Darstellung')}</div><p class="mut ver">Version ${VERSION}</p>`]}
 function area(a){const l=tasks(a),n=D.parts.filter(p=>p.s==D.cur&&p.a==a).length;
  const arb=nav(a+'/arbeiten','Durchzuführende Arbeiten',cnt(l),prog(l)),teile=nav(a+'/teile','Ersatzteile',n?n+' Positionen':'keine eingetragen'),std=nav(a+'/stunden','Betriebsstunden','Diagramme und Zählerstände');
- if(a=='UFR')return['',a,`<div class="card">${nav('UFR/tausch','Pumpentausch-Reihenfolge',swapText())}${arb}</div><div class="card">${nav('UFR/drehmomente','Drehmomente')}${nav('UFR/anleitung','Revisionsanleitung')}${teile}${std}</div>`];
- if(a=='BDM')return['',a,`<div class="card">${nav('BDM/drehmomente','Drehmomente')}${nav('BDM/ventile','Ventilverschleiß','Saug- und Druckventile')}${arb}</div><div class="card">${teile}${std}</div><div class="card gap">${docs('BDM').map((t,i)=>nav('BDM/dok/'+i,t)).join('')}${nav('BDM/anleitung','Revisionsanleitung')}</div>`];
- return['','Rundherum',taskList(a,0)+`<h2>Notizen ${esc(D.cur)}</h2><div class="card pad">${D.notes[D.cur]?`<p style="white-space:pre-wrap">${esc(D.notes[D.cur])}</p>`:'<p class="mut">Noch keine Notizen.</p>'}</div><button class="btn" data-act="note">Notizen bearbeiten</button>`]}
+ if(a=='UFR')return['',a,hero(a)+`<div class="card">${nav('UFR/tausch','Pumpentausch-Reihenfolge',swapText())}${arb}</div><div class="card">${nav('UFR/drehmomente','Drehmomente')}${nav('UFR/anleitung','Revisionsanleitung')}${teile}${std}</div>`];
+ if(a=='BDM')return['',a,hero(a)+`<div class="card">${nav('BDM/drehmomente','Drehmomente')}${nav('BDM/ventile','Ventilverschleiß','Saug- und Druckventile')}${arb}</div><div class="card">${teile}${std}</div><div class="card gap">${docs('BDM').map((t,i)=>nav('BDM/dok/'+i,t)).join('')}${nav('BDM/anleitung','Revisionsanleitung')}</div>`];
+ return['','Allgemeines',taskList(a,0)+`<h2>Notizen ${esc(D.cur)}</h2><div class="card pad">${D.notes[D.cur]?`<p style="white-space:pre-wrap">${esc(D.notes[D.cur])}</p>`:'<p class="mut">Noch keine Notizen.</p>'}</div><button class="btn" data-act="note">Notizen bearbeiten</button>`]}
 const swapText=()=>{const s=D.swaps.find(x=>x.s==D.cur);return s?`${s.s}: ${+s.p?'HDP'+s.p:'kein Tausch'}`:''};
 function tausch(){const done=D.swaps.filter(x=>+x.p),last=done.at(-1),l3=done.slice(-3).map(x=>+x.p),next=new Set(l3).size==3?l3[0]:null;
  return['UFR','Pumpentausch-Reihenfolge',`<div class="card">${D.swaps.map(x=>`<button class="rw" data-act="swap" data-id="${esc(x.s)}"><span><b>${esc(sname(x.s))}</b></span><span class="nm" style="flex:none">${+x.p?'HDP'+x.p:'<span class="mut">keine</span>'}</span></button>`).join('')||'<p class="pad mut">Noch nichts eingetragen.</p>'}</div>
  ${next?`<div class="card pad"><p><strong>Als Nächstes nach bisherigem Rhythmus: HDP${next}</strong></p><p class="mut">Zuletzt getauscht: HDP${last.p} im ${esc(sname(last.s))}.</p></div>`:''}<button class="btn" data-act="swap">Eintrag hinzufügen</button>`]}
 function arbeiten(a){return[a,'Durchzuführende Arbeiten','<div class="card">'+[1,2,3,0].map(p=>{const l=tasks(a,p);return nav(`${a}/arbeiten/${p}`,p?'HDP'+p:'Allgemein / alle Pumpen',cnt(l),prog(l))}).join('')+'</div>']}
 function taskList(a,p){const l=tasks(a,p);return`<div class="card">${l.map(t=>`<div class="it ${t.d?'done':''} ${t.imp?'imp':''}"><label class="ck"><input type="checkbox" data-task="${esc(t.id)}" ${t.d?'checked':''}><span><b>${esc(t.t)}</b>${t.n?`<small>${esc(t.n)}</small>`:''}</span></label><button class="ed" data-act="task" data-id="${esc(t.id)}" aria-label="${esc(t.t)} bearbeiten">⋯</button></div>`).join('')||`<p class="pad mut">Für ${esc(D.cur)} ist hier noch nichts eingetragen.</p>`}</div>
- <button class="btn main" data-act="task" data-a="${a}" data-p="${p}">Arbeit hinzufügen</button>${p&&D.std[a]?.length?`<button class="btn" data-act="std" data-a="${a}" data-p="${p}">Standardarbeiten einfügen</button>`:''}`}
+ <button class="btn main" data-act="task" data-a="${a}" data-p="${p}">Arbeit hinzufügen</button>${stdFor(a,p).length?`<button class="btn" data-act="std" data-a="${a}" data-p="${p}">Standardarbeiten einfügen</button>`:''}`}
 function drehm(a){const g={};D.torque.filter(t=>t.a==a).forEach(t=>(g[t.g]??=[]).push(t));
  return[a,'Drehmomente '+a,Object.entries(g).map(([n,l])=>`<h2>${esc(n)}</h2><div class="card">${l.map(t=>`<button class="rw" data-act="torque" data-id="${esc(t.id)}"><span><b>${esc(t.t)}</b><small>${[t.sw&&'SW '+t.sw,t.m,t.n].filter(Boolean).map(esc).join(' · ')}</small></span><span class="nm" style="flex:none">${esc(t.nm)} Nm</span></button>`).join('')}</div>`).join('')+(D.torque.length?'':'<p class="mut">Keine Drehmomente geladen.</p>')+`<button class="btn" data-act="torque" data-a="${a}">Drehmoment hinzufügen</button>`]}
 let vp=1;
@@ -150,25 +163,34 @@ function stunden(a){const ss=D.seasons.slice(-6),R=[1,2,3].map(p=>ss.map(s=>{con
 function auftrag(){const k=[...new Set([...Object.keys(D.orders),...D.seasons])].sort((a,b)=>a.slice(2)-b.slice(2)||(a<b?-1:1));return['','Auftragsnummern',`<div class="card">${k.reverse().map(s=>`<button class="rw" data-act="order" data-id="${esc(s)}"><span><b>${esc(sname(s))}</b></span><span class="nm" style="flex:none;font-size:18px">${esc(D.orders[s]||'–')}</span></button>`).join('')}</div>`]}
 const ICON={light:'<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',dark:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>',system:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>'};
 function daten(){return['','Daten & Einstellungen',`<h2>Darstellung</h2><div class="seg th">${[['light','Hell'],['dark','Dunkel'],['system','System']].map(([k,n])=>`<button data-act="theme" data-t="${k}" class="${theme()==k?'on':''}" aria-pressed="${theme()==k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>${n}</button>`).join('')}</div><h2>Daten</h2><div class="card pad"><p>Alle Einträge liegen nur auf diesem Gerät. Mach nach der Arbeit eine Sicherung, damit nichts verloren geht.</p><p class="mut">Letzte Sicherung: ${D.saved?new Date(D.saved).toLocaleString('de-AT',{dateStyle:'medium',timeStyle:'short'}):'noch keine'}</p></div>
- <button class="btn main" data-act="export">Sicherung speichern</button><label class="btn">Daten laden<input type="file" id="file" accept=".json,application/json" hidden></label><button class="btn" data-act="season">Neue Revision anlegen</button><button class="btn bad" data-act="wipe">Alle Daten vom Gerät löschen</button><p class="mut ver">Version ${VERSION}</p>`]}
-function start(){return['','Revision',`<div class="card pad"><p><strong>Noch keine Daten auf diesem Gerät.</strong></p><ol><li>In Safari auf „Teilen“ und „Zum Home-Bildschirm“ tippen.</li><li>Die App vom Home-Bildschirm aus öffnen.</li><li>Hier die private JSON-Datei laden.</li></ol></div><label class="btn main">Daten laden<input type="file" id="file" accept=".json,application/json" hidden></label><button class="btn" data-act="blank">Ohne Daten starten</button>`]}
+ <button class="btn main" data-act="export">Sicherung speichern</button><label class="btn">Daten laden<input type="file" id="file" accept=".json,application/json" hidden></label><button class="btn" data-act="season">Neue Revision anlegen</button><button class="btn" data-go="vorlage">Vorlage für neue Revision</button><button class="btn bad" data-act="wipe">Alle Daten vom Gerät löschen</button><p class="mut ver">Version ${VERSION}</p>`]}
+function start(){return['','HDE-Revisionen',`<div class="card pad"><p><strong>Noch keine Daten auf diesem Gerät.</strong></p><ol><li>In Safari auf „Teilen“ und „Zum Home-Bildschirm“ tippen.</li><li>Die App vom Home-Bildschirm aus öffnen.</li><li>Hier die private JSON-Datei laden.</li></ol></div><label class="btn main">Daten laden<input type="file" id="file" accept=".json,application/json" hidden></label><button class="btn" data-act="blank">Ohne Daten starten</button>`]}
 
 function render(){const h=decodeURIComponent(location.hash.slice(1)),[a,b,c]=h.split('/');let r;
- if(!D)r=start();else if(!h)r=home();else if(h=='daten')r=daten();else if(h=='auftrag')r=auftrag();else if(h=='verrechnen')r=verrechnen();
+ if(!D)r=start();else if(!h)r=home();else if(h=='daten')r=daten();else if(h=='auftrag')r=auftrag();else if(h=='vorlage')r=vorlage();else if(h=='verrechnen')r=verrechnen();
  else if(AREA[a]&&!b)r=area(a);else if(AREA[a]&&b=='arbeiten')r=c?[a+'/arbeiten',`${a} ${pname(c)}`,taskList(a,+c)]:arbeiten(a);
  else if(AREA[a]&&b=='dok'&&docs(a)[c])r=anleitung(a,docs(a)[c]);
  else if(AREA[a])r=({tausch,drehmomente:drehm,ventile,anleitung,teile,stunden}[b]||home)(a);else r=home();
- $('#bar').innerHTML=(D&&h?`<button class="back" data-go="${r[0]}" aria-label="Zurück">‹</button>`:'')+`<h1>${esc(r[1])}</h1>`+(D&&D.seasons.length&&h!='daten'?`<select id="sea" aria-label="Revision wählen" style="width:auto">${[...D.seasons].reverse().map(s=>`<option ${s==D.cur?'selected':''}>${esc(s)}</option>`).join('')}</select>`:'');
+ $('#bar').classList.toggle('top',!h);$('#bar').innerHTML=(D&&h?`<button class="back" data-go="${r[0]}" aria-label="Zurück">‹</button>`:'')+`<h1>${esc(r[1])}</h1>`+(D&&D.seasons.length&&h!='daten'&&h!='vorlage'?`<select id="sea" aria-label="Revision wählen" style="width:auto">${[...D.seasons].reverse().map(s=>`<option ${s==D.cur?'selected':''}>${esc(s)}</option>`).join('')}</select>`:'');
  $('#view').innerHTML=r[2]}
 
 const areaOpt=Object.entries(AREA),pumpOpt=[[0,'Allgemein'],[1,'HDP1'],[2,'HDP2'],[3,'HDP3']],rm=(k,x)=>()=>{D[k]=D[k].filter(y=>y!=x)};
 const nextS=()=>{const l=D.seasons.at(-1);if(!l){const d=new Date;return(d.getMonth()>2&&d.getMonth()<9?'SO':'WI')+String(d.getFullYear()).slice(2)}return l.startsWith('SO')?'WI'+l.slice(2):'SO'+String(+l.slice(2)+1).padStart(2,'0')};
+/* Vorlage: w ''=Allgemein, 'e'=jede Pumpe, 'x'=jede Pumpe, auch die getauschte, 'sw'=nur die getauschte */
+const TW=[['','Allgemein'],['e','Jede Pumpe (nicht bei getauschter)'],['x','Jede Pumpe (auch getauschte)'],['sw','Nur die getauschte Pumpe']];
+const nextPump=()=>{const l=D.swaps.filter(x=>+x.p).slice(-3).map(x=>+x.p);return new Set(l).size==3?l[0]:0};
+function tplTasks(s,sw){const out=[],put=(x,p)=>out.push({s,a:x.a,p,t:x.t,d:false,n:'',imp:false});
+ for(const x of D.tpl){const w=x.w||'';if(x.a=='RUND'||!w)put(x,0);else if(w=='sw'){if(sw&&x.a=='UFR')put(x,sw)}else for(const p of[1,2,3])if(w=='x'||x.a!='UFR'||p!=sw)put(x,p)}return out}
+function addNew(l){const k=t=>[t.s,t.a,t.p,t.t].join('|'),have=new Set(D.tasks.map(k));let n=0;for(const t of l)if(!have.has(k(t))){have.add(k(t));D.tasks.push({...t,id:uid()});n++}return n}
+const swapOf=s=>+(D.swaps.find(x=>x.s==s)?.p||0),stdFor=(a,p)=>D.tpl.length?tplTasks(D.cur,swapOf(D.cur)).filter(t=>t.a==a&&t.p==p):p?(D.std[a]||[]).map(t=>({s:D.cur,a,p,t,d:false,n:'',imp:false})):[];
+function vorlage(){return['daten','Vorlage neue Revision',`<p class="mut">Diese Arbeiten stehen bei jeder neu angelegten Revision automatisch als offen drin.</p>${Object.entries(AREA).map(([a,n])=>{const l=D.tpl.filter(x=>x.a==a);return l.length?`<h2>${n}</h2><div class="card">${l.map(x=>`<button class="rw" data-act="tpl" data-id="${esc(x.id)}"><span><b>${esc(x.t)}</b><small>${[a=='RUND'?'':a=='BDM'&&x.w?'Jede Pumpe':TW.find(w=>w[0]==(x.w||''))?.[1],x.c].filter(Boolean).map(esc).join(' · ')}</small></span></button>`).join('')}</div>`:''}).join('')||'<div class="card"><p class="pad mut">Noch keine Vorlage geladen.</p></div>'}<button class="btn main" data-act="tpl">Arbeit zur Vorlage hinzufügen</button>`]}
 const ACT={
+ tpl(e){const t=D.tpl.find(x=>x.id==e.id);ask(t?'Vorlage bearbeiten':'Zur Vorlage hinzufügen',[['t','Arbeit','text',t?.t||''],['a','Bereich','select',t?.a||'UFR',areaOpt],['w','Wo','select',t?.w||'',TW]],r=>{if(!r.t){toast('Bitte die Arbeit eintragen');return false}t?Object.assign(t,r):D.tpl.push({id:uid(),c:'',...r})},t&&{del:rm('tpl',t)})},
  vp(e){vp=+e.p;render()},
  theme(e){try{localStorage.setItem(TKEY,e.t)}catch{}setTheme(e.t);render()},
  blank(){D=EMPTY();ACT.season()},
  task(e){const t=D.tasks.find(x=>x.id==e.id);ask(t?'Arbeit bearbeiten':'Arbeit hinzufügen',[['t','Arbeit','text',t?.t||''],['n','Notiz','text',t?.n||''],['a','Bereich','select',t?.a||e.a,areaOpt],['p','Pumpe','select',t?.p??e.p??0,pumpOpt],['imp','Wichtig (rot)','check',t?.imp]],r=>{if(!r.t){toast('Bitte die Arbeit eintragen');return false}r.p=r.a=='RUND'?0:+r.p;t?Object.assign(t,r):D.tasks.push({id:uid(),s:D.cur,d:false,...r})},t&&{del:rm('tasks',t)})},
- std(e){const have=new Set(tasks(e.a,+e.p).map(t=>t.t)),l=D.std[e.a].filter(x=>!have.has(x));l.forEach(t=>D.tasks.push({id:uid(),s:D.cur,a:e.a,p:+e.p,t,d:false,n:'',imp:false}));save();render();toast(l.length?l.length+' Arbeiten eingefügt':'Alle Standardarbeiten sind schon drin')},
+ std(e){const n=addNew(stdFor(e.a,+e.p));save();render();toast(n?n+' Arbeiten eingefügt':'Alle Standardarbeiten sind schon drin')},
  torque(e){const t=D.torque.find(x=>x.id==e.id);ask(t?'Drehmoment bearbeiten':'Drehmoment hinzufügen',[['g','Bauteil','text',t?.g||''],['t','Verschraubung','text',t?.t||''],['nm','Drehmoment in Nm','text',t?.nm||''],['sw','Schlüsselweite','text',t?.sw||''],['m','Gewinde','text',t?.m||''],['n','Notiz','text',t?.n||'']],r=>{if(!r.t||!r.nm){toast('Verschraubung und Drehmoment eintragen');return false}t?Object.assign(t,r):D.torque.push({id:uid(),a:e.a,...r})},t&&{del:rm('torque',t)})},
  part(e){const t=D.parts.find(x=>x.id==e.id);ask(t?'Ersatzteil bearbeiten':'Ersatzteil hinzufügen',[['t','Bezeichnung','text',t?.t||''],['art','Artikelnummer','text',t?.art||'']],r=>{if(!r.t){toast('Bitte die Bezeichnung eintragen');return false}if(t){Object.assign(t,r);const b=openBill(t);if(b)Object.assign(b,r)}else D.parts.push({id:uid(),s:D.cur,a:e.a,q:'',m:0,...r})},t&&{del:rm('parts',t)})},
  use(e){const t=D.parts.find(x=>x.id==e.id),b=openBill(t);ask(t.t,[['q','Stückzahl','num',b?qty(b.q):'']],r=>{if(!(r.q>0)){toast('Bitte eine Stückzahl eintragen');return false}if(b)b.q=r.q;else D.bill.push({id:uid(),pid:t.id,s:t.s,a:t.a,t:t.t,art:t.art,q:r.q,d:false});toast('Steht bei „Zu verrechnende Teile“')},b?{del:rm('bill',b),delText:'Nicht verrechnen'}:{ok:'Übernehmen'})},
@@ -178,8 +200,9 @@ const ACT={
  valve(e){const s=D.cur,p=vp,c=cell(s,p,e.k,+e.i)||{};if(!s)return;ask(`HDP${p} ${e.k=='S'?'Saugventil':'Druckventil'} ${+e.i+1}`,[['v','Messwert in mm','num',c.v!=null?de(c.v):''],['x','Ventil erneuert','check',c.x],['n','Notiz','text',c.n||'']],r=>{const o=((D.valves[s]??={})[p]??={S:[],D:[]});for(let i=0;i<(D.limits.n||7);i++)o[e.k][i]??={v:null,x:false,n:''};o[e.k][+e.i]=r})},
  order(e){ask(sname(e.id),[['o','Auftragsnummer','text',D.orders[e.id]||'']],r=>{D.orders[e.id]=r.o})},
  note(){ask('Notizen '+D.cur,[['n','Notizen','area',D.notes[D.cur]||'']],r=>{D.notes[D.cur]=r.n})},
- season(){const old=D.seasons.at(-1);ask('Neue Revision anlegen',[['s','Revision','text',nextS()],...(old?[['o',`Offene Arbeiten aus ${old} übernehmen`,'check',true],['t',`Ersatzteilliste aus ${old} übernehmen`,'check',true]]:[])],r=>{const s=r.s.toUpperCase();if(!/^(SO|WI)\d\d$/.test(s)){toast('Format: SO27 oder WI27');return false}if(D.seasons.includes(s)){toast(s+' gibt es schon');return false}
-  if(r.o)D.tasks.push(...D.tasks.filter(t=>t.s==old&&!t.d).map(t=>({...t,id:uid(),s})));if(r.t)D.parts.push(...D.parts.filter(t=>t.s==old).map(t=>({...t,id:uid(),s})));
+ season(){const old=D.seasons.at(-1);ask('Neue Revision anlegen',[['s','Revision','text',nextS()],...(D.tpl.length?[['v','Wiederkehrende Arbeiten einfügen','check',true]]:[]),['sw','Pumpentausch UFR','select',nextS().startsWith('SO')?nextPump():0,[[0,'keiner'],...pumpOpt.slice(1)]],...(old?[['o',`Offene Arbeiten aus ${old} übernehmen`,'check',true],['t',`Ersatzteilliste aus ${old} übernehmen`,'check',true]]:[])],r=>{const s=r.s.toUpperCase();if(!/^(SO|WI)\d\d$/.test(s)){toast('Format: SO27 oder WI27');return false}if(D.seasons.includes(s)){toast(s+' gibt es schon');return false}
+  const w=D.swaps.find(x=>x.s==s);if(w)w.p=+r.sw;else D.swaps.push({s,p:+r.sw});D.swaps.sort((a,b)=>a.s.slice(2)-b.s.slice(2)||(a.s<b.s?-1:1));
+  if(r.o)addNew(D.tasks.filter(t=>t.s==old&&!t.d).map(t=>({...t,s})));if(r.v)addNew(tplTasks(s,+r.sw));if(r.t)D.parts.push(...D.parts.filter(t=>t.s==old).map(t=>({...t,id:uid(),s})));
   D.seasons.push(s);D.seasons.sort((a,b)=>a.slice(2)-b.slice(2)||(a<b?-1:1));D.cur=s;go('')},{ok:'Anlegen'})},
  async export(){const before=D.saved;D.saved=Date.now();const n=`HDE-Daten_PRIVAT_${new Date().toLocaleDateString('sv')}.json`,f=new File([JSON.stringify(D,null,1)],n,{type:'application/json'});
   try{if(navigator.canShare?.({files:[f]})&&matchMedia('(pointer:coarse)').matches)await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}save();render();toast('Sicherung erstellt')}catch{D.saved=before;toast('Sicherung abgebrochen')}},
